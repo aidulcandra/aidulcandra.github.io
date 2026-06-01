@@ -1,0 +1,45 @@
+.lang-card {
+    position: absolute;
+    background: black;
+    border: 2px solid white;
+    border-radius: 5px;
+    width: 20px;
+    height: 20px;
+    text-align: center;
+    cursor: pointer;
+    top: 50%;
+    left: 50%;
+    margin: -10px;
+}
+
+.lang-card.top {
+    transform: rotate(0deg) translate(-5px, 5px);
+    animation: cardGoTop 0.2s;
+    z-index: 2;
+}
+
+.lang-card.bottom {
+    transform: rotate(180deg) translate(-5px, 5px) rotate(-180deg);
+    animation: cardGoBottom 0.2s;
+    z-index: 1;
+}
+
+@keyframes cardGoBottom {
+    from {
+        transform: rotate(0deg) translate(-5px, 5px);
+    }
+
+    to {
+        transform: rotate(180deg) translate(-5px, 5px) rotate(-180deg);
+    }
+}
+
+@keyframes cardGoTop {
+    from {
+        transform: rotate(-180deg) translate(-5px, 5px) rotate(180deg);
+    }
+
+    to {
+        transform: rotate(0deg) translate(-5px, 5px);
+    }
+}
