@@ -1,35 +1,100 @@
 <!DOCTYPE html>
-<html translate="no">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aidul Candra's Page</title>
-    <link rel="icon" href="Chara - Head Icon.png">
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/lang-card.css" />
-  </head>
-  <body>
-    <div id="header">
-        <h1>Aidul Candra's Page</h1>
-        <div id="card-container"></div>
-    </div>
-    <p><i>Assalamualaikum Warahmatullahi Wabarakatuh</i></p>
-    <p id="intro"></p>
-    <h2>Check Out My Stuff:</h2>
-    <p id="stuff"></p>
-    <script src="js/lang-card.js"></script>
-    <script>
-        const texts = {
-            en: {
-                intro: "Hello. Welcome to my page! This page is still under construction so please be patient. 🍕",
-                stuff: "Some stuff will go here!"
-            },
-            id: {
-                intro: "Halo. Selamat datang di halaman saya! Halaman ini belum selesai jadi mohon bersabar. 🍕",
-                stuff: "Nanti ada di sini!"
-            }
-        };
-        langCard.init("#card-container", texts );
-    </script>
-  </body>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aidul Candra | Neon Tech</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="glow-orb orb1"></div>
+    <div class="glow-orb orb2"></div>
+
+    <nav>
+        <div class="logo">AIDUL<span>.DEV</span></div>
+        <div>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="badge">● AVAILABLE FOR OPPORTUNITIES</div>
+        <h1>BUILDING THE<br><span class="grad">FUTURE IN NEON</span></h1>
+        <p>Hi, I'm <b style="color:#fff">Muhammad Aidul Candra</b> — a developer & creator from Indonesia. I turn ideas
+            into fast, beautiful, and futuristic web experiences.</p>
+        <div class="btns">
+            <a class="btn btn-primary" href="#projects">View My Work →</a>
+            <a class="btn btn-ghost" href="https://github.com/aidulcan" target="_blank">GitHub Profile</a>
+        </div>
+    </header>
+
+    <section id="projects">
+        <h2>⚡ PROJECTS</h2>
+        <div class="grid">
+            <div class="card">
+                <div style="font-size:28px">🚀</div>
+                <h3>Project One</h3>
+                <p>Short description of what you built, the problem it solves, and what makes it cool.</p>
+                <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+                <p style="margin-top:14px"><a href="#" class="link-neon">Live Demo →</a> &nbsp; <a href="#"
+                        class="link-white">Source Code</a></p>
+            </div>
+            <div class="card">
+                <div style="font-size:28px">🤖</div>
+                <h3>Project Two</h3>
+                <p>Another project — maybe an AI tool, a web app, or a landing page you are proud of.</p>
+                <span class="tag">Python</span><span class="tag">API</span><span class="tag">AI</span>
+                <p style="margin-top:14px"><a href="#" class="link-neon">Live Demo →</a> &nbsp; <a href="#"
+                        class="link-white">Source Code</a></p>
+            </div>
+            <div class="card">
+                <div style="font-size:28px">🎨</div>
+                <h3>Project Three</h3>
+                <p>A design-focused project, portfolio, or experiment with neon UI.</p>
+                <span class="tag">UI / UX</span><span class="tag">Neon</span><span class="tag">Web Design</span>
+                <p style="margin-top:14px"><a href="#" class="link-neon">Live Demo →</a> &nbsp; <a href="#"
+                        class="link-white">Source Code</a></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>🛠 TECH STACK</h2>
+        <div class="skills">
+            <div class="skill"><b>Frontend:</b> HTML, CSS, JavaScript</div>
+            <div class="skill"><b>Backend:</b> Python, Node.js</div>
+            <div class="skill"><b>Tools:</b> Git, GitHub, VS Code</div>
+            <div class="skill"><b>Design:</b> Figma, Neon UI</div>
+            <div class="skill"><b>Currently Learning:</b> AI & Web3</div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>📡 CONNECT</h2>
+        <div class="card" style="text-align:center">
+            <h3 style="font-size:22px">Let's build something awesome together.</h3>
+            <p style="margin-top:8px">Open for collaboration, freelance, and cool projects.</p>
+            <div class="btns">
+                <a class="btn btn-primary" href="https://instagram.com/aidulcan" target="_blank">Instagram</a>
+                <a class="btn btn-ghost" href="https://github.com/aidulcan" target="_blank">GitHub</a>
+                <a class="btn btn-ghost" href="mailto:you@email.com">Email Me</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        © <span id="year"></span> Muhammad Aidul Candra — Built with 💙 in Neon Mode<br>
+        <a href="https://github.com/aidulcan">github.com/aidulcan</a>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
 </html>
