@@ -1,27 +1,61 @@
-// Auto update footer year
+// Year
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Smooth scroll + subtle reveal on scroll
-const cards = document.querySelectorAll('.card');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if(entry.isIntersecting){
-      entry.target.style.opacity = '1';
-      entry.target.style.transform = 'translateY(0)';
-    }
-  });
-}, { threshold: 0.1 });
+// Shelf scroll arrows
+function scrollShelf(id, dir){
+  const el = document.getElementById(id);
+  el.scrollBy({ left: dir * 500, behavior: 'smooth' });
+}
 
-cards.forEach(card => {
-  card.style.opacity = '0';
-  card.style.transform = 'translateY(20px)';
-  card.style.transition = 'opacity .6s, transform .6s';
-  observer.observe(card);
+// Search filter
+const searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.toLowerCase();
+  document.querySelectorAll('.app-card').forEach(card => {
+    const name = card.dataset.name || '';
+    card.style.display = name.includes(q) ? 'block' : 'none';
+  });
 });
 
-// Neon mouse glow follow
-document.addEventListener('mousemove', (e) => {
-  const orb = document.querySelector('.orb1');
-  orb.style.top = (e.clientY - 225) + 'px';
-  orb.style.left = (e.clientX - 225) + 'px';
+// Filter tabs
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const filter = tab.dataset.filter;
+    document.querySelectorAll('.app-card').forEach(card => {
+      const cat = card.dataset.category || '';
+      const show = filter === 'all' || cat.includes(filter);
+      card.style.display = show ? 'block' : 'none';
+    });
+    // Scroll to section
+    if(filter === 'games') document.getElementById('games').scrollIntoView({behavior:'smooth'});
+    if(filter === 'tools') document.getElementById('tools').scrollIntoView({behavior:'smooth'});
+  });
+});
+
+// GET button -> toast effect
+document.querySelectorAll('.get-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const old = btn.textContent;
+    btn.textContent = '✓ ADDED';
+    btn.style.background = '#00e5ff';
+    btn.style.color = '#001018';
+    setTimeout(() => { btn.textContent = old; btn.style.background=''; btn.style.color=''; }, 1500);
+  });
+});
+
+// Mobile menu (simple)
+document.getElementById('menuBtn').addEventListener('click', () => {
+  const nav = document.querySelector('.nav');
+  nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+  nav.style.flexDirection = 'column';
+  nav.style.position = 'absolute';
+  nav.style.top = '65px';
+  nav.style.right = '20px';
+  nav.style.background = '#0e1829';
+  nav.style.padding = '16px';
+  nav.style.borderRadius = '14px';
+  nav.style.border = '1px solid rgba(0,240,255,.2)';
 });
