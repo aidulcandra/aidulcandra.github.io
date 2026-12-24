@@ -1,0 +1,8 @@
+[
+    {
+        "name": "Game Concept Generator",
+        "description": "Generate a concept for a video game creation.",
+        "image": "data/game-concept-generator.png",
+        "url": "apps/game-concept-generator"
+    }
+]
