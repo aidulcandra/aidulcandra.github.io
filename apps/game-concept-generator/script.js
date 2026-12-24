@@ -1,61 +1,28 @@
 
+import {
+    loadData,
+    generateConcept
+} from "./game-concept-generator.js";
+
 let data = null;
 
-// Load generator data
-async function loadData() {
-    try {
-        const response = await fetch(
-            "/apps/game-concept-generator/data.json"
-        );
 
-        if (!response.ok) {
-            throw new Error("Failed to load data.json");
-        }
+// Populate genre dropdown
+function populateGenres() {
+    const select = document.getElementById("genre");
 
-        data = await response.json();
+    for (const genre of data.genres) {
+        const option = document.createElement("option");
 
-        populateGenres();
+        option.value = genre;
+        option.textContent = genre;
 
-        document.getElementById("generate").disabled = false;
-
-    } catch (error) {
-        console.error(error);
-        alert("Unable to load generator data.");
+        select.append(option);
     }
 }
 
 
-// Utility: Pick a random item
-function randomItem(array) {
-    return array[Math.floor(Math.random() * array.length)];
-}
-
-
-// Generate title
-function generateTitle() {
-    return `${randomItem(data.titleFirst)} ${randomItem(data.titleSecond)}`;
-}
-
-
-// Generate concept
-function generateConcept(selectedGenre = "random") {
-    return {
-        title: generateTitle(),
-
-        genre: selectedGenre === "random"
-            ? randomItem(data.genres)
-            : selectedGenre,
-
-        setting: randomItem(data.settings),
-        theme: randomItem(data.themes),
-        mechanics: randomItem(data.mechanics),
-        objective: randomItem(data.objectives),
-        artStyle: randomItem(data.artStyles)
-    };
-}
-
-
-// Display concept
+// Display generated concept
 function displayConcept(concept) {
     document.getElementById("title").textContent = concept.title;
 
@@ -92,30 +59,17 @@ function displayConcept(concept) {
 }
 
 
-// Populate genre dropdown
-function populateGenres() {
-    const select = document.getElementById("genre");
-
-    for (const genre of data.genres) {
-        const option = document.createElement("option");
-
-        option.value = genre;
-        option.textContent = genre;
-
-        select.append(option);
-    }
-}
-
-
 // Generate using selected genre
 function generate() {
     const genre = document.getElementById("genre").value;
 
-    displayConcept(generateConcept(genre));
+    const concept = generateConcept(data, genre);
+
+    displayConcept(concept);
 }
 
 
-// Copy concept
+// Copy generated concept
 async function copyConcept() {
     const title = document.getElementById("title").textContent;
     const details = document.querySelectorAll(".detail");
@@ -148,12 +102,33 @@ async function copyConcept() {
 }
 
 
+// Initialize application
+async function initialize() {
+    const generateButton = document.getElementById("generate");
+
+    generateButton.disabled = true;
+
+    try {
+        data = await loadData();
+
+        populateGenres();
+
+        generateButton.disabled = false;
+
+    } catch (error) {
+        console.error(error);
+        alert("Unable to load generator data.");
+    }
+}
+
+
 // Event listeners
 document.getElementById("generate").addEventListener("click", generate);
+
 document.getElementById("regenerate").addEventListener("click", generate);
+
 document.getElementById("copy").addEventListener("click", copyConcept);
 
 
-// Initialize
-document.getElementById("generate").disabled = true;
-loadData();
+// Start application
+initialize();
