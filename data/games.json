@@ -5,5 +5,12 @@
         "slug": "doodle-smash",
         "url": "https://castle.xyz/d/2pxvw7PTp?embed=true",
         "thumbnail_url": "https://castle.xyz/_next/image?url=https%3A%2F%2Fimage.castle.xyz%2Ffb52212956b63f88fa2864a7a39d1df1%3Fh%3D400%26format%3Dwebp%26ar%3D5%3A7&w=3840&q=75"
+    },
+    {
+        "name": "Magnety",
+        "description": "You are a Magnet. Use your magnetic force to move yourself or other objects to reach your goal.",
+        "slug": "magnety",
+        "url": "https://play.fancade.com/5F61AEA629A6B311",
+        "thumbnail_url": "https://www.fancade.com/images/5F61AEA629A6B311.jpg"
     }
 ]
