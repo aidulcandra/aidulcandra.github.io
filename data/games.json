@@ -1,8 +1,9 @@
 [
     {
-        "name": "My First Game",
-        "description": "A small browser game.",
-        "image": "images/my-game.png",
-        "url": "#"
+        "name": "Doodle Smash",
+        "description": "Smash all the sticks thrown at you. Made in Castle.",
+        "slug": "doodle-smash",
+        "url": "https://castle.xyz/d/2pxvw7PTp?embed=true",
+        "thumbnail_url": "https://castle.xyz/_next/image?url=https%3A%2F%2Fimage.castle.xyz%2Ffb52212956b63f88fa2864a7a39d1df1%3Fh%3D400%26format%3Dwebp%26ar%3D5%3A7&w=3840&q=75"
     }
 ]
