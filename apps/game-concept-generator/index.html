@@ -1,205 +1,120 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light dark">
-
     <title>Game Concept Generator</title>
-
     <style>
-        :root {
-            color-scheme: light dark;
-            --bg: #f5f5f5;
-            --surface: #ffffff;
-            --text: #222;
-            --muted: #777;
-            --border: #ddd;
-            --accent: #4285f4;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #121212;
-                --surface: #1e1e1e;
-                --text: #eee;
-                --muted: #aaa;
-                --border: #383838;
-                --accent: #79aaff;
-            }
-        }
-
         * {
             box-sizing: border-box;
         }
 
         body {
             margin: 0;
-            padding: 30px 16px;
-            background: var(--bg);
-            color: var(--text);
-            font-family: system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #111827;
+            color: #f9fafb;
+            font-family: Arial, sans-serif;
         }
 
-        main {
-            max-width: 700px;
-            margin: auto;
-        }
-
-        header {
-            margin-bottom: 30px;
+        .container {
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            background: #1f2937;
+            border-radius: 16px;
         }
 
         h1 {
-            margin-bottom: 5px;
+            margin: 0;
+            font-size: 26px;
         }
 
-        header p, .muted {
-            color: var(--muted);
+        .subtitle {
+            color: #9ca3af;
+            margin-bottom: 30px;
         }
 
-        .panel {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 20px;
+        .fields {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
         }
 
-        label {
+        .field label {
             display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
+            margin-bottom: 6px;
+            color: #9ca3af;
+            font-size: 13px;
         }
 
-        select, button {
-            font: inherit;
+        .value {
+            padding: 14px;
+            background: #374151;
             border-radius: 8px;
-            padding: 11px 14px;
-        }
-
-        select {
-            width: 100%;
-            color: var(--text);
-            background: var(--bg);
-            border: 1px solid var(--border);
-            margin-bottom: 15px;
+            min-height: 45px;
         }
 
         button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #6366f1;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
             cursor: pointer;
-            border: 1px solid var(--border);
-            background: var(--surface);
-            color: var(--text);
         }
 
         button:hover {
-            filter: brightness(0.92);
+            background: #4f46e5;
         }
 
-        button.primary {
-            background: var(--accent);
-            color: white;
-            border-color: var(--accent);
-        }
-
-        .actions {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .actions button {
-            flex: 1;
-        }
-
-        #result {
-            display: none;
-        }
-
-        .concept-title {
-            font-size: 1.7rem;
-            margin: 0 0 8px;
-        }
-
-        .description {
-            color: var(--muted);
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        .detail {
-            padding: 12px 0;
-            border-top: 1px solid var(--border);
-        }
-
-        .detail strong {
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        .detail p {
-            margin: 0;
-            color: var(--muted);
-            line-height: 1.5;
-        }
-
-        footer {
-            text-align: center;
-            color: var(--muted);
-            font-size: 0.85rem;
-            margin-top: 30px;
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
     </style>
-
-    <script
-        type="module"
-        src="/apps/game-concept-generator/script.js">
-    </script>
 </head>
 
 <body>
-    <main>
-        <header>
-            <h1>Game Concept Generator</h1>
-            <p>Generate random ideas for your next game.</p>
-        </header>
 
-        <section class="panel">
-            <label for="genre">Game Genre</label>
+    <main class="container">
+        <h1>Game Concept Generator</h1>
+        <p class="subtitle">Generate your next game idea.</p>
 
-            <select id="genre">
-                <option value="random">Random Genre</option>
-            </select>
-
-            <div class="actions">
-                <button class="primary" id="generate">
-                    Generate Concept
-                </button>
+        <div class="fields">
+            <div class="field">
+                <label>Genre</label>
+                <div class="value" id="genre">---</div>
             </div>
-        </section>
 
-        <section class="panel" id="result">
-            <h2 class="concept-title" id="title"></h2>
-            <p class="description" id="description"></p>
-
-            <div id="details"></div>
-
-            <div class="actions" style="margin-top: 20px">
-                <button class="primary" id="regenerate">
-                    Generate Again
-                </button>
-
-                <button id="copy">
-                    Copy Concept
-                </button>
+            <div class="field">
+                <label>Theme</label>
+                <div class="value" id="theme">---</div>
             </div>
-        </section>
 
-        <footer>
-            Game Concept Generator
-        </footer>
+            <div class="field">
+                <label>Gameplay</label>
+                <div class="value" id="gameplay">---</div>
+            </div>
+
+            <div class="field">
+                <label>Goal</label>
+                <div class="value" id="goal">---</div>
+            </div>
+        </div>
+
+        <button id="generateBtn">Generate</button>
     </main>
+
+    <script src="./script.js"></script>
 </body>
+
 </html>
